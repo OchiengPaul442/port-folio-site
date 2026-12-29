@@ -1,0 +1,20 @@
+{
+  "slug": "mobility-atlas",
+  "title": "Mobility ATLAS",
+  "subtitle": "Uganda’s national e-mobility data and insights platform",
+  "client": "Uganda STI Secretariat Mobility Bureau",
+  "description": "ATLAS (Aggregated Tracking & Live Analytics System) brings Uganda’s e-mobility data, insights and policy resources into one national platform. It extends the Mobility Bureau’s databank collection process with stakeholder submissions, administrative review, aggregation and a public dashboard. The dashboard presents published information on vehicle uptake, local production, infrastructure, and economic and environmental impact, alongside an infrastructure map and a searchable knowledge library.",
+  "problem": "Uganda’s electric mobility transition spans manufacturers, transport operators, charging and battery swapping providers, and public institutions. Reporting across these groups needs a consistent way to collect information, review it before publication and make the approved national picture accessible to government, industry, researchers, investors and the public.",
+  "role": "Built and shipped the ATLAS web experience for the Uganda STI Secretariat Mobility Bureau. The Angular application brings the public dashboard, infrastructure map and knowledge library together with the stakeholder reporting and review experiences.",
+  "approach": "The platform follows a collect, review, aggregate and publish workflow. Angular and TypeScript power the interface, with Angular Material and Tailwind CSS for consistent layouts and components. ECharts presents published indicators and trends, while Leaflet supports the interactive infrastructure map. The knowledge library makes policies, reports and technical guides searchable.",
+  "hardestDecision": "The central design challenge was keeping the path from stakeholder submissions to public insight understandable. Separating submitted information from approved releases gives reviewers a place to check data before it appears in the national dashboard, while keeping public exploration straightforward.",
+  "status": "shipped",
+  "outcome": "Mobility ATLAS is live at mobility.sti.go.ug as the Uganda STI Secretariat Mobility Bureau’s official platform for e-mobility data, intelligence and policy resources. It gives stakeholders a structured reporting path and the public a place to explore published data and documents.",
+  "whatIdChange": "I would explore showing a clearer revision history and source notes alongside each published indicator, so readers can trace changes between reporting periods and understand the context behind a figure.",
+  "stack": ["Angular", "TypeScript", "Tailwind CSS", "Angular Material", "ECharts", "Leaflet"],
+  "repo": null,
+  "liveUrl": "https://mobility.sti.go.ug/",
+  "image": "/images/mobility-atlas.webp",
+  "featured": true,
+  "order": 0
+}

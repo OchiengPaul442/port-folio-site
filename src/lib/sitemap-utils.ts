@@ -15,6 +15,7 @@ export const INDEXABLE_PROJECT_SLUGS = [
   'dawa-ug',
   'ledgerbloom',
   'mizani',
+  'mobility-atlas',
   'nexcode',
   'nexus-airqo',
   'oncallug-drivers',

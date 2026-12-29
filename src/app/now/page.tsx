@@ -35,36 +35,38 @@ export default function NowPage() {
         </ScrollReveal>
 
         <div className="mt-10 space-y-10">
-          <ScrollReveal delay={0.08}>
-            <div>
-              <h2 className="section-label">Active Projects</h2>
-              <div className="mt-4 space-y-4">
-                {nowContent.activeProjects.map((project) => (
-                  <div key={project.title} className="card">
-                    <h3 className="font-semibold text-[var(--color-text-primary)]">{project.title}</h3>
-                    {project.subtitle && (
-                      <p className="mt-1 text-xs text-[var(--color-text-tertiary)] italic">{project.subtitle}</p>
-                    )}
-                    <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
-                      {project.description}
-                    </p>
-                    <div className="mt-3 flex flex-wrap items-center gap-3">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tags.map((tag) => (
-                          <span key={tag} className="rounded-md bg-[var(--color-bg-tertiary)] px-2 py-0.5 font-mono text-xs text-[var(--color-text-tertiary)]">{tag}</span>
-                        ))}
-                      </div>
-                      {project.link && (
-                        <Link href={project.link.href} className="text-xs font-medium text-[var(--color-accent)] underline hover:text-[var(--color-text-primary)] transition-colors">
-                          {project.link.label}
-                        </Link>
+          {nowContent.activeProjects.length > 0 && (
+            <ScrollReveal delay={0.08}>
+              <div>
+                <h2 className="section-label">Active Projects</h2>
+                <div className="mt-4 space-y-4">
+                  {nowContent.activeProjects.map((project) => (
+                    <div key={project.title} className="card">
+                      <h3 className="font-semibold text-[var(--color-text-primary)]">{project.title}</h3>
+                      {project.subtitle && (
+                        <p className="mt-1 text-xs text-[var(--color-text-tertiary)] italic">{project.subtitle}</p>
                       )}
+                      <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
+                        {project.description}
+                      </p>
+                      <div className="mt-3 flex flex-wrap items-center gap-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.tags.map((tag) => (
+                            <span key={tag} className="rounded-md bg-[var(--color-bg-tertiary)] px-2 py-0.5 font-mono text-xs text-[var(--color-text-tertiary)]">{tag}</span>
+                          ))}
+                        </div>
+                        {project.link && (
+                          <Link href={project.link.href} className="text-xs font-medium text-[var(--color-accent)] underline hover:text-[var(--color-text-primary)] transition-colors">
+                            {project.link.label}
+                          </Link>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          )}
 
           <ScrollReveal delay={0.12}>
             <div>

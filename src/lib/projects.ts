@@ -37,6 +37,7 @@ const projectTaxonomy: Record<string, { category: string; tags: string[] }> = {
   'dawa-ug': { category: 'Marketplaces', tags: ['E-commerce', 'Mobile-first', 'Trust & safety'] },
   ledgerbloom: { category: 'SaaS products', tags: ['Invoicing', 'Payments', 'Small business tools'] },
   mizani: { category: 'Mobile applications', tags: ['Android', 'Offline-first', 'Personal finance'] },
+  'mobility-atlas': { category: 'Public-interest technology', tags: ['E-mobility', 'Data platforms', 'Government services'] },
   nexcode: { category: 'Developer tools', tags: ['VS Code', 'Multi-agent AI', 'Local-first software'] },
   'nexus-airqo': { category: 'Data platforms', tags: ['Data visualization', 'Maps', 'Environmental data'] },
   'pdf-viewer': { category: 'Productivity tools', tags: ['PDF editing', 'Canvas UX', 'Browser-native apps'] },
@@ -54,6 +55,7 @@ const contentDir = path.join(process.cwd(), 'content', 'projects');
 // This is the editorial order for the work people should understand first.
 // The full project archive remains available below it on the Work page.
 export const FLAGSHIP_PROJECT_SLUGS = [
+  'mobility-atlas',
   'airqo-website',
   'nexus-airqo',
   'airqo-npm-packages',
