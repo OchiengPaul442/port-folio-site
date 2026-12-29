@@ -16,10 +16,18 @@ export interface NowContent {
 
 export const nowContent: NowContent = {
   lastUpdated: "December 2026",
-  activeProjects: [],
+  activeProjects: [
+    {
+      title: "Panda",
+      subtitle: "Passenger travel and ticketing platform",
+      description:
+        "Building web and mobile experiences for coach travel, including trip discovery, seat selection and ticket management, alongside tools for transport operators.",
+      tags: ["Next.js", "React", "TypeScript", "Flutter"],
+    },
+  ],
   currentFocus: [
     "Public-sector digital platforms: secure, accessible government systems",
-    "Full-stack product craft: creating clear interfaces and dependable services that work well together",
+    "Full-stack product craft: connecting passenger travel experiences with tools for transport operators",
     "Developer tooling: making everyday engineering workflows calmer, faster, and easier to understand",
     "Environmental data infrastructure: contributing to AirQo\u2019s platform and its community-facing products",
   ],
@@ -30,5 +38,5 @@ export const nowContent: NowContent = {
     "Collecting and aggregating trustworthy data from organizations with very different digital maturity",
   ],
   homeNowLine:
-    "Exploring public-sector data platforms and reliable full-stack products",
+    "Building Panda, a passenger travel and ticketing platform",
 };
