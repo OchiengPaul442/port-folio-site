@@ -6,7 +6,7 @@ import { ProjectVisual } from '@/components/ProjectVisual';
 import { getProjectBySlug, getAllProjects } from '@/lib/projects';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { projectBreadcrumbs } from '@/lib/seo';
+import { pageMetadata, projectBreadcrumbs } from '@/lib/seo';
 import { isIndexableProjectSlug } from '@/lib/sitemap-utils';
 
 interface PageProps {
@@ -23,48 +23,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const project = getProjectBySlug(slug);
   if (!project) return {};
 
-  const clientSuffix = project.client ? ` for ${project.client}` : '';
-  const canonicalUrl = new URL(`/work/${slug}`, SITE_URL).toString();
-  const socialImages = [
-    project.image
-      ? {
-          url: new URL(project.image, SITE_URL).toString(),
-          alt: `${project.title} application interface`,
-        }
-      : {
-          url: new URL('/opengraph-image', SITE_URL).toString(),
-          alt: 'Paul Ochieng software engineering portfolio',
-        },
-  ];
-
   return {
-    title: `${project.title}${clientSuffix} Case Study | Paul Ochieng`,
-    description: project.client
-      ? `${project.description} Built for ${project.client}.`
-      : project.description,
-    openGraph: {
-      title: `${project.title}${clientSuffix} | Paul Ochieng Levi`,
-      description: project.client
-        ? `${project.description} Built for ${project.client}.`
-        : project.description,
+    ...pageMetadata({
+      title: `${project.title} Case Study | Paul Ochieng`,
+      path: `/work/${slug}`,
+      description: project.description.split(/(?<=\.)\s+/, 1)[0],
       type: 'article',
-      url: canonicalUrl,
-      siteName: 'Paul Ochieng Levi',
-      locale: 'en_UG',
-      images: socialImages,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${project.title}${clientSuffix} | Paul Ochieng Levi`,
-      description: project.client
-        ? `${project.description} Built for ${project.client}.`
-        : project.description,
-      creator: '@OchiengTech',
-      images: socialImages,
-    },
-    alternates: {
-      canonical: canonicalUrl,
-    },
+      image: project.image,
+    }),
     ...(isIndexableProjectSlug(slug)
       ? {}
       : { robots: { index: false, follow: true } }),
@@ -95,17 +61,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <div className="space-y-10">
             {(project.category || project.tags) && (
               <ScrollReveal>
-                <div className="flex flex-wrap items-center gap-2" aria-label="Project classification">
+                <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Project classification">
                   {project.category && <span className="section-label">{project.category}</span>}
                   {project.tags?.map((tag) => <span key={tag} className="rounded-full border border-[var(--color-border)] px-3 py-1 text-xs text-[var(--color-text-secondary)]">{tag}</span>)}
                 </div>
               </ScrollReveal>
             )}
-            <ScrollReveal>
-              <div className="not-prose">
-                <ProjectVisual title={project.title} stack={project.stack} status={project.status} image={project.image} priority />
-              </div>
-            </ScrollReveal>
+            {project.image && <ProjectVisual title={project.title} image={project.image} />}
 
             <ScrollReveal delay={0.05}>
               <section>
@@ -178,34 +140,31 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </div>
         </CaseStudyLayout>
       </div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'CreativeWork',
-            '@id': `${SITE_URL}/work/${project.slug}#project`,
-            name: project.title,
-            headline: project.title,
-            description: project.description,
-            url: `${SITE_URL}/work/${project.slug}`,
-            image: project.image
-              ? new URL(project.image, SITE_URL).toString()
-              : undefined,
-            author: {
-              '@id': `${SITE_URL}/#person`,
-            },
-            creator: {
-              '@id': `${SITE_URL}/#person`,
-            },
-            keywords: [...(project.tags ?? []), ...project.stack].join(', '),
-            inLanguage: 'en-UG',
-            isPartOf: {
-              '@id': `${SITE_URL}/#website`,
-            },
-            ...(project.repo ? { codeRepository: project.repo } : {}),
-            ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
-          }).replace(/</g, '\\u003c'),
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          '@id': `${SITE_URL}/work/${project.slug}#project`,
+          name: project.title,
+          headline: project.title,
+          description: project.description,
+          url: `${SITE_URL}/work/${project.slug}`,
+          image: project.image
+            ? new URL(project.image, SITE_URL).toString()
+            : undefined,
+          author: {
+            '@id': `${SITE_URL}/#person`,
+          },
+          creator: {
+            '@id': `${SITE_URL}/#person`,
+          },
+          keywords: [...(project.tags ?? []), ...project.stack].join(', '),
+          inLanguage: 'en-UG',
+          isPartOf: {
+            '@id': `${SITE_URL}/#website`,
+          },
+          ...(project.repo ? { codeRepository: project.repo } : {}),
+          ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
         }}
       />
       <JsonLd data={projectBreadcrumbs(project.slug, project.title)} />

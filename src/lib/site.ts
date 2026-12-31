@@ -69,7 +69,7 @@ export const SITE_HOME_URL = SITE_URL;
 export const SITE_NAME = 'Paul Ochieng Levi';
 export const SITE_TITLE = 'Paul Ochieng | Software Engineer in Kampala, Uganda';
 export const SITE_DESCRIPTION =
-  'Paul Ochieng is a software engineer in Kampala, Uganda building web products with React, Next.js, and TypeScript, alongside APIs and AI applications. Explore selected case studies and open-source work.';
+  'Paul Ochieng, software engineer in Kampala, Uganda. Case studies on air quality and transport, plus open-source work in React, Next.js, and TypeScript.';
 
 export const SOCIAL_PROFILES = [
   'https://github.com/OchiengPaul442',

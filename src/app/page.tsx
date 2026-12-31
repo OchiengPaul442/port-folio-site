@@ -2,298 +2,141 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectCard } from "@/components/ProjectCard";
 import { getFeaturedProjects } from "@/lib/projects";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { GitHubStats } from "@/components/GitHubStats";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { profilePageStructuredData } from "@/lib/seo";
-import {
-  SITE_DESCRIPTION,
-  SITE_HOME_URL,
-  SITE_NAME,
-  SITE_TITLE,
-} from "@/lib/site";
+import { SITE_HOME_URL } from "@/lib/site";
 import { nowContent } from "@/lib/now";
 
 export const metadata: Metadata = {
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: SITE_HOME_URL,
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_UG",
-    url: SITE_HOME_URL,
-    siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: `${SITE_NAME} - Full-Stack Software Engineer`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: ["/twitter-image"],
-  },
+  alternates: { canonical: SITE_HOME_URL },
 };
 
-const capabilities = [
-  [
-    "Product engineering",
-    "From problem to production. I build interfaces people trust, APIs that scale, and the architecture decisions that hold it all together.",
-  ],
-  [
-    "Frontend systems",
-    "React and Next.js applications built for real users: accessible, fast on slow connections, and maintainable months after launch.",
-  ],
-  [
-    "Backend & data",
-    "Python, Django, TypeScript, and PostgreSQL. APIs, authentication, data pipelines, and the integrations that connect systems.",
-  ],
-  [
-    "Applied AI",
-    "AI where it earns its place. Coding assistants, data agents, and developer tools built for real workflows, not demos.",
-  ],
-];
-
-export default async function Home() {
+export default function Home() {
   const featuredProjects = getFeaturedProjects();
+  const leadProjects = featuredProjects.slice(0, 2);
+  const otherProjects = featuredProjects.slice(2);
 
   return (
     <>
-      {/* ─── Hero ─── */}
-      <section className="relative overflow-hidden border-b border-[var(--color-border)]">
-        {/* Subtle dot grid texture */}
-        <div
-          className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, var(--color-text-primary) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-          aria-hidden="true"
-        />
-        <div className="hero-accent-line" aria-hidden="true" />
-
-        <div className="relative px-6 pt-4 pb-24 sm:pt-12 sm:pb-32">
-          <div className="mx-auto max-w-5xl">
-            {/* Top meta line */}
-            <div className="flex items-center gap-3 text-sm text-[var(--color-text-tertiary)] reveal-up">
-              <span className="font-mono">Kampala, Uganda</span>
-              <span className="font-mono">·</span>
-              <span className="font-mono">Software Engineer</span>
-            </div>
-
-            {/* Main heading: asymmetric, weight contrast */}
-            <div className="mt-10 reveal-up-delay">
-              <h1 className="text-6xl tracking-[-0.03em] text-[var(--color-text-primary)] sm:text-7xl lg:text-8xl">
-                <span className="block font-light">Paul</span>
-                <span className="-mt-2 block font-bold tracking-[-0.05em] text-[var(--color-accent)] sm:-mt-4">
-                  Ochieng.
-                </span>
-              </h1>
-              <p className="mt-4 text-base font-medium text-[var(--color-text-secondary)] sm:text-lg">
-                Full-Stack Software Engineer in Kampala, Uganda
+      <section aria-labelledby="intro" className="px-6">
+        <div className="mx-auto max-w-5xl">
+          <div className="grid items-center gap-8 py-14 sm:py-20 md:grid-cols-2 md:gap-6 lg:py-24">
+            <h1
+              id="intro"
+              className="reveal-up text-[clamp(4.25rem,11vw,7.5rem)] leading-[0.94] tracking-[-0.055em]"
+            >
+              <span className="block font-light">Paul</span>{" "}
+              <span className="block font-bold text-[var(--color-accent)]">
+                Ochieng.
+              </span>
+            </h1>
+            <div>
+              <p className="text-xl font-medium leading-snug tracking-tight lg:text-2xl">
+                Software engineer in Kampala, Uganda.
               </p>
-            </div>
-
-            {/* Statement + CTAs */}
-            <div className="mt-10 max-w-2xl reveal-up-delay-2">
-              <p className="text-lg leading-relaxed text-[var(--color-text-secondary)]">
-                I engineer reliable digital products from AI-powered tools and
-                data platforms to scalable web applications built to perform
-                under real-world constraints.
+              <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[var(--color-text-secondary)] lg:text-lg">
+                I built the web app for Uganda’s Mobility ATLAS. I also maintain
+                AirQo Nexus, where people can compare air quality across African
+                cities.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-semibold">
                 <Link
                   href="/work"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-[var(--color-accent-text)] transition-all duration-300 hover:shadow-lg hover:shadow-[var(--color-accent)]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+                  className="group inline-flex items-center gap-3 rounded-md bg-[var(--color-accent)] px-5 py-3 text-[var(--color-accent-text)]"
                 >
-                  See the work
-                  <svg
-                    className="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth="2"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                    />
-                  </svg>
+                  View my work
+                  <ArrowRight className="h-4 w-4 motion-safe:transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="text-sm font-medium text-[var(--color-text-tertiary)] transition-colors duration-200 hover:text-[var(--color-accent)]"
+                  prefetch={false}
+                  className="py-3 underline decoration-[var(--color-text-tertiary)] underline-offset-4 hover:text-[var(--color-accent)]"
                 >
-                  Start a conversation →
+                  Get in touch
                 </Link>
               </div>
             </div>
-
-            {/* Status strip: horizontal on desktop */}
-            <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-3 reveal-up-delay-2">
-              {[
-                { label: "Now", text: nowContent.homeNowLine },
-                {
-                  label: "Thinking",
-                  text: "Resilient systems that work when dependencies fail",
-                },
-                {
-                  label: "Focus",
-                  text: "Full-stack craft · public-sector platforms · developer tools",
-                },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="group flex items-start gap-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-4 transition-colors duration-200 hover:border-[var(--color-accent)]/30"
-                >
-                  <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-[var(--color-text-tertiary)]">
-                      {item.label}
-                    </p>
-                    <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-                      {item.text}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
+          <Link
+            href="/now"
+            className="group flex items-center gap-4 border-y border-[var(--color-border)] py-5 text-sm sm:gap-8"
+          >
+            <span className="section-label">Now</span>
+            <span className="text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]">
+              {nowContent.homeNowLine}
+            </span>
+            <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-[var(--color-text-secondary)] group-hover:text-[var(--color-accent)]" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
-      {/* ─── Selected Work ─── */}
-      <section className="px-6 py-20" aria-labelledby="selected-work">
+      <section className="px-6 py-14 sm:py-20" aria-labelledby="selected-work">
         <div className="mx-auto max-w-5xl">
-          <ScrollReveal>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="section-label">Selected work</p>
-                <h2
-                  id="selected-work"
-                  className="mt-3 text-3xl font-bold tracking-tight"
-                >
-                  Flagship products and contributions.
-                </h2>
-              </div>
-              <Link
-                href="/work"
-                className="text-sm font-semibold text-[var(--color-accent)] hover:underline"
-              >
-                View every project →
-              </Link>
-            </div>
-          </ScrollReveal>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProjects.map((project, index) => (
-              <ScrollReveal key={project.slug} delay={index * 0.08}>
-                <ProjectCard
-                  slug={project.slug}
-                  title={project.title}
-                  subtitle={project.subtitle}
-                  client={project.client}
-                  status={project.status}
-                  stack={project.stack}
-                  image={project.image}
-                  category={project.category}
-                  tags={project.tags}
-                />
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div
-        className="section-divider section-divider--accent"
-        aria-hidden="true"
-      />
-
-      {/* ─── Capabilities ─── */}
-      <section className="px-6 py-20" aria-labelledby="capabilities">
-        <div className="mx-auto max-w-5xl">
-          <ScrollReveal>
-            <p className="section-label">Capabilities</p>
-            <h2
-              id="capabilities"
-              className="mt-3 max-w-xl text-3xl font-bold tracking-tight"
-            >
-              A balanced product engineering practice.
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="selected-work" className="text-3xl font-semibold tracking-tight">
+              Selected work
             </h2>
-          </ScrollReveal>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {capabilities.map(([title, description], index) => (
-              <ScrollReveal key={title} delay={index * 0.08}>
-                <div className="card group relative h-full">
-                  <span className="font-mono text-xs font-semibold text-[var(--color-accent)]">
-                    0{index + 1}
-                  </span>
-                  <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-[var(--color-text-secondary)]">
-                    {description}
-                  </p>
-                  <div className="absolute bottom-0 left-6 right-6 h-px bg-[var(--color-accent)] scale-x-0 transition-transform duration-300 group-hover:scale-x-100" />
-                </div>
-              </ScrollReveal>
+            <Link href="/work" className="inline-flex items-center gap-2 py-2 text-sm font-medium text-[var(--color-accent)] hover:underline">
+              All projects <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
+            {leadProjects.map((project, index) => (
+              <ProjectCard key={project.slug} project={project} featured eager={index === 0} />
             ))}
+          </div>
+          <ul className="mt-10 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            {otherProjects.map((project) => (
+              <li key={project.slug} className="group relative grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-5 md:grid-cols-[15rem_1fr_auto]">
+                <Link
+                  href={`/work/${project.slug}`}
+                  prefetch={false}
+                  className="text-lg font-semibold tracking-tight after:absolute after:inset-0 group-hover:text-[var(--color-accent)]"
+                >
+                  {project.title}<span className="sr-only"> case study</span>
+                </Link>
+                <span className="col-start-1 text-sm leading-6 text-[var(--color-text-secondary)] md:col-start-auto md:text-base">
+                  {project.subtitle}
+                </span>
+                <ArrowUpRight className="col-start-2 row-start-1 h-5 w-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-accent)] md:col-start-auto md:row-start-auto" aria-hidden="true" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="px-6 pb-16 sm:pb-20" aria-labelledby="engineering">
+        <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-[15rem_1fr] md:gap-6">
+          <h2 id="engineering" className="text-3xl font-semibold tracking-tight">
+            Engineering
+          </h2>
+          <div className="max-w-2xl text-base leading-7 text-[var(--color-text-secondary)]">
+            <p>
+              I work in React, Next.js, Angular and TypeScript on the web, and Python
+              and PostgreSQL on the server. At AirQo, I helped make the site
+              available in more than 40 languages and worked on keeping it
+              fast on slow connections.
+            </p>
+            <p className="mt-4">
+              I also build tools for developers and researchers. My projects
+              include{" "}
+              <Link href="/work/nexcode" className="text-[var(--color-text-primary)] underline underline-offset-4 hover:text-[var(--color-accent)]">
+                NexCode
+              </Link>
+              , a coding assistant for VS Code, and{" "}
+              <Link href="/work/aeris-aq" className="text-[var(--color-text-primary)] underline underline-offset-4 hover:text-[var(--color-accent)]">
+                AERIS-AQ
+              </Link>
+              , an AI agent for analysing air quality data.
+            </p>
           </div>
         </div>
       </section>
 
-      <div className="section-divider" aria-hidden="true" />
-
-      {/* ─── Open Source ─── */}
-      <section className="px-6 py-20" aria-labelledby="github-activity">
-        <div className="mx-auto max-w-5xl">
-          <ScrollReveal>
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-              <div>
-                <p className="section-label">Open source</p>
-                <h2
-                  id="github-activity"
-                  className="mt-3 text-3xl font-bold tracking-tight"
-                >
-                  I share the work as I go.
-                </h2>
-                <p className="mt-3 max-w-lg text-sm leading-6 text-[var(--color-text-secondary)]">
-                  Browse source code, documentation, and experiments behind
-                  these projects.
-                </p>
-              </div>
-              <a
-                href="https://github.com/OchiengPaul442"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-primary)] transition-all duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-              >
-                GitHub
-                <svg
-                  className="h-3.5 w-3.5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="2"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                  />
-                </svg>
-              </a>
-            </div>
-          </ScrollReveal>
+      <section className="px-6" aria-labelledby="github-activity">
+        <div className="mx-auto max-w-5xl border-t border-[var(--color-border)] py-14 sm:py-20">
           <GitHubStats />
         </div>
       </section>

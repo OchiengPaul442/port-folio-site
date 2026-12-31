@@ -115,6 +115,13 @@ test('robots and sitemap responses agree on absolute canonical index URLs', asyn
   assert.match(sitemap.headers()['content-type'], /xml/);
   const xml = await sitemap.text();
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  const directory = await api.get(`${baseUrl}/llms.txt`);
+  assert.equal(directory.status(), 200);
+  assert.match(directory.headers()['content-type'], /text\/plain/);
+  const markdown = await directory.text();
+  assert.match(markdown, /^# Paul Ochieng Levi/);
+  const links = [...markdown.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map((match) => match[1]);
+  assert.deepEqual(links.sort(), [...urls].sort());
   assert.ok(urls.length > 10);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.every((url) => new URL(url).origin === 'https://www.ochiengpaul.com'));
@@ -132,6 +139,8 @@ test('robots and sitemap responses agree on absolute canonical index URLs', asyn
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
     assert.ok(canonical, `${path} has no canonical link`);
     assert.equal(canonical[1], url, `${path} canonical differs from sitemap`);
+    assert.match(html, /property="og:image" content="https:\/\/www\.ochiengpaul\.com\//);
+    assert.equal(html.match(/name="twitter:title" content="([^"]+)"/)?.[1], html.match(/<title>(.*?)<\/title>/)?.[1]);
     assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i);
   }
 });
@@ -199,5 +208,55 @@ test('the production page keeps a named main landmark and keyboard skip link', a
 test('unknown case-study slugs return HTTP 404', async () => {
   const response = await api.get(`${baseUrl}/work/not-a-real-project`);
   assert.equal(response.status(), 404);
+});
+
+test('opening languages ignores stale cookies and only the latest explicit choice translates', async (t) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  t.after(() => page.close());
+  await page.context().addCookies([{ url: baseUrl, name: 'googtrans', value: '/en/zh-CN' }]);
+  let loads = 0;
+  await page.route('**/translate_a/element.js*', (route) => {
+    loads++;
+    return route.fulfill({
+      contentType: 'application/javascript',
+      body: `
+        window.google = { translate: { TranslateElement: class {
+          constructor(options, widget) {
+            const select = document.createElement('select');
+            select.className = 'goog-te-combo';
+            select.onchange = () => document.documentElement.lang = select.value;
+            widget.append(select);
+            window.populate = () => options.includedLanguages.split(',').forEach(code => select.add(new Option(code, code)));
+          }
+        } } };
+        window.googleTranslateElementInit();
+      `,
+    });
+  });
+  await page.goto(`${baseUrl}/work`);
+  const trigger = page.getByRole('button', { name: /^Language:/ });
+  await trigger.click();
+  await page.keyboard.press('Escape');
+  assert.equal(loads, 0);
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en-UG');
+  assert.doesNotMatch(await page.evaluate(() => document.cookie), /googtrans/);
+  await trigger.click();
+  await page.getByRole('button', { name: 'Français' }).click();
+  await page.waitForFunction(() => !!window.populate);
+  await trigger.click();
+  await page.getByRole('button', { name: 'Kiswahili' }).click();
+  await page.evaluate(() => window.populate());
+  await page.waitForFunction(() => document.documentElement.lang === 'sw');
+  assert.equal(loads, 1);
+  assert.equal(await trigger.getAttribute('aria-label'), 'Language: Swahili');
+  await page.reload();
+  await page.waitForFunction(() => !!window.populate);
+  await page.evaluate(() => window.populate());
+  await page.waitForFunction(() => document.documentElement.lang === 'sw');
+  await trigger.click();
+  await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'English', exact: true }).click()]);
+  await page.getByRole('button', { name: 'Language: English' }).waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en-UG');
+  assert.equal(loads, 2);
 });
 

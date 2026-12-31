@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import {
   SITE_DESCRIPTION,
   SITE_HOME_URL,
@@ -6,6 +7,42 @@ import {
   SITE_URL,
   SOCIAL_PROFILES,
 } from './site';
+
+interface PageMetadata {
+  path: string;
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  image?: string;
+}
+
+// Next replaces nested metadata when a page defines its own Open Graph fields.
+export function pageMetadata({ path, title, description, type = 'website', image }: PageMetadata): Metadata {
+  const preview = image ? { url: image, alt: title } : null;
+  const defaultImage = { width: 1200, height: 630, alt: SITE_TITLE };
+
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      type,
+      locale: 'en_UG',
+      siteName: SITE_NAME,
+      images: [preview ?? { ...defaultImage, url: '/opengraph-image' }],
+    },
+    twitter: {
+      title,
+      description,
+      card: 'summary_large_image',
+      creator: '@OchiengTech',
+      images: [preview ?? { ...defaultImage, url: '/twitter-image' }],
+    },
+  };
+}
 
 export const siteStructuredData = {
   '@context': 'https://schema.org',

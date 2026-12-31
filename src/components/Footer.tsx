@@ -4,7 +4,7 @@ import { PrivacySettingsButton } from '@/components/PrivacySettingsButton';
 export function Footer() {
   return (
     <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
-      <div className="mx-auto max-w-5xl px-6 py-12">
+      <div className="mx-auto w-[calc(100%-3rem)] max-w-5xl py-12">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
             <Link
@@ -14,9 +14,7 @@ export function Footer() {
               ochiengpaul.com
             </Link>
             <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
-              Software engineer in Kampala, Uganda.
-              <br />
-              Building thoughtful web and mobile products, backed by dependable software systems.
+              Paul Ochieng Levi · Software engineer in Kampala, Uganda
             </p>
           </div>
           <div className="flex gap-6">
@@ -30,6 +28,7 @@ export function Footer() {
             </a>
             <Link
               href="/contact"
+              prefetch={false}
               className="text-sm text-[var(--color-text-tertiary)] hover:text-[var(--color-accent)] transition-colors duration-200"
             >
               Contact
@@ -40,7 +39,7 @@ export function Footer() {
           <Link href="/work" className="hover:text-[var(--color-accent)] transition-colors duration-200">Work</Link>
           <Link href="/about" className="hover:text-[var(--color-accent)] transition-colors duration-200">About</Link>
           <Link href="/now" className="hover:text-[var(--color-accent)] transition-colors duration-200">Now</Link>
-          {/* <Link href="/engineering" className="hover:text-[var(--color-accent)] transition-colors duration-200">Engineering</Link> */}
+          <Link href="/engineering" className="hover:text-[var(--color-accent)] transition-colors duration-200">Engineering</Link>
           <Link href="/privacy" className="hover:text-[var(--color-accent)] transition-colors duration-200">Privacy</Link>
           <Link href="/terms" className="hover:text-[var(--color-accent)] transition-colors duration-200">Terms</Link>
           <PrivacySettingsButton />

@@ -1,24 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { engineeringBreadcrumbs } from '@/lib/seo';
+import { engineeringBreadcrumbs, pageMetadata } from '@/lib/seo';
 
 const exceedsProfileUrl = 'https://myteam.exceeds.ai/profile/ochiengpaul442';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/engineering',
   title: 'Engineering Profile and Open-Source Work | Paul Ochieng',
   description:
-    'Public engineering profile for Paul Ochieng Levi, including selected software engineering work and professional activity signals.',
-  openGraph: {
-    locale: 'en_UG',
-    title: `Engineering Profile and Open-Source Work | ${SITE_NAME}`,
-    description: 'A source-linked overview of Paul Ochieng Levi\'s engineering practice and public work.',
-    url: '/engineering',
-  },
-  alternates: { canonical: '/engineering' },
-};
+    'Explore Paul Ochieng Levi’s engineering work, with links to software case studies, open-source activity and his public Exceeds profile.',
+});
 
 export default function EngineeringPage() {
   return (
@@ -65,18 +59,15 @@ export default function EngineeringPage() {
           </p>
         </div>
       </div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'ProfilePage',
-            name: `Engineering Profile | ${SITE_NAME}`,
-            description: SITE_DESCRIPTION,
-            url: `${SITE_URL}/engineering`,
-            mainEntity: { '@type': 'Person', name: SITE_NAME },
-            sameAs: [exceedsProfileUrl],
-          }).replace(/</g, '\\u003c'),
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          name: `Engineering Profile | ${SITE_NAME}`,
+          description: metadata.description,
+          url: `${SITE_URL}/engineering`,
+          mainEntity: { '@id': `${SITE_URL}/#person` },
+          relatedLink: exceedsProfileUrl,
         }}
       />
       <JsonLd data={engineeringBreadcrumbs()} />

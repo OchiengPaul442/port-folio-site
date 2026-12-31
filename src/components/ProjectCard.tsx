@@ -1,117 +1,59 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import type { Project } from '@/lib/projects';
 
 interface ProjectCardProps {
-  slug: string;
-  title: string;
-  subtitle: string;
-  client?: string;
-  status: string;
-  stack: string[];
-  image?: string | null;
-  category?: string;
-  tags?: string[];
+  project: Project;
+  featured?: boolean;
+  eager?: boolean;
 }
 
-function statusLabel(status: string) {
-  if (status === 'shipped') return 'Shipped';
-  if (status === 'paused') return 'Paused';
-  return status.replace(/-/g, ' ');
-}
+export function ProjectCard({ project, featured = false, eager = false }: ProjectCardProps) {
+  const { slug, title, subtitle, image, status, stack } = project;
 
-export function ProjectCard({
-  slug,
-  title,
-  subtitle,
-  client,
-  status,
-  stack,
-  image,
-  category,
-  tags,
-}: ProjectCardProps) {
   return (
-    <Link
-      href={`/work/${slug}`}
-      aria-label={`Read the ${title} case study`}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)]/50 hover:shadow-xl hover:shadow-[var(--color-accent)]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-    >
-      <div className="relative aspect-[16/9] overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-bg-tertiary)]">
+    <article className="group relative">
+      <div className="relative aspect-video overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
         {image ? (
           <Image
             src={image}
-            alt={`${title} project preview`}
+            alt=""
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            sizes="(max-width: 640px) calc(100vw - 3rem), (max-width: 1024px) 50vw, 320px"
+            loading={eager ? 'eager' : 'lazy'}
+            fetchPriority={eager ? 'high' : 'auto'}
+            className="object-cover object-top motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-[1.02]"
+            sizes={featured
+              ? '(max-width: 639px) calc(100vw - 48px), (max-width: 1072px) calc(50vw - 36px), 500px'
+              : '(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(50vw - 36px), 325px'}
           />
         ) : (
-          <div className="flex h-full flex-col justify-between p-5 text-[var(--color-text-primary)]">
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-accent)]">
-              Open-source contribution
-            </span>
-            <span className="max-w-[12rem] text-2xl font-semibold tracking-tight">
-              {title}
+          <div className="flex h-full flex-col justify-end p-5" aria-hidden="true">
+            <span className="text-2xl font-semibold tracking-tight">{title}</span>
+            <span className="mt-2 font-mono text-xs text-[var(--color-text-secondary)]">
+              {stack.slice(0, 3).join(' · ')}
             </span>
           </div>
         )}
-        <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-stone-950/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-sm">
-          {statusLabel(status)}
-        </span>
       </div>
-
-      <div className="flex flex-1 flex-col p-6">
-        <div>
-          <div className="min-w-0">
-            {category && (
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-accent)]">
-                {category}
-              </p>
-            )}
-            <h3 className="mt-2 text-lg font-semibold tracking-tight text-[var(--color-text-primary)] transition-colors duration-300 group-hover:text-[var(--color-accent)]">
-              {title}
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-[var(--color-text-secondary)]">
-              {subtitle}
-            </p>
-            {client && (
-              <p className="mt-3 text-xs font-medium text-[var(--color-text-tertiary)]">
-                {client}
-              </p>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-auto pt-6">
-          {tags && tags.length > 0 && (
-            <div className="mb-4 flex flex-wrap gap-1.5">
-              {tags.slice(0, 3).map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-[var(--color-border)] px-2.5 py-1 text-[10px] text-[var(--color-text-tertiary)]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-          <div className="flex items-center justify-between gap-4 border-t border-[var(--color-border)] pt-4">
-            <div className="flex flex-wrap gap-1.5" aria-label="Technology stack">
-              {stack.slice(0, 4).map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-md bg-[var(--color-bg-tertiary)] px-2 py-1 font-mono text-[10px] text-[var(--color-text-tertiary)]"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-            <span className="shrink-0 text-sm font-semibold text-[var(--color-accent)] transition-transform duration-300 group-hover:translate-x-1">
-              Read case study <span aria-hidden="true">→</span>
-            </span>
-          </div>
-        </div>
+      <div className="mt-4 flex items-center gap-3">
+        <h3 className="text-xl font-semibold tracking-tight">
+          <Link
+            href={`/work/${slug}`}
+            prefetch={false}
+            className="transition-colors after:absolute after:inset-0 after:rounded-lg group-hover:text-[var(--color-accent)] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[var(--color-accent)]"
+          >
+            {title}<span className="sr-only"> case study</span>
+          </Link>
+        </h3>
+        {status !== 'shipped' && (
+          <span className="text-sm capitalize text-[var(--color-text-secondary)]">
+            {status.replaceAll('-', ' ')}
+          </span>
+        )}
+        <ArrowUpRight aria-hidden="true" className="ml-auto h-5 w-5 shrink-0 text-[var(--color-accent)] motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </div>
-    </Link>
+      <p className="mt-1 text-base leading-6 text-[var(--color-text-secondary)]">{subtitle}</p>
+    </article>
   );
 }

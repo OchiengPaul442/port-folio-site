@@ -2,22 +2,14 @@ import type { Metadata } from 'next';
 import { ContactForm } from '@/components/ContactForm';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { contactBreadcrumbs } from '@/lib/seo';
+import { contactBreadcrumbs, pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/contact',
   title: 'Contact Paul Ochieng | Full-Stack Software Engineer',
   description:
-    'Get in touch with Paul Ochieng Levi, a full-stack software engineer in Kampala, Uganda. Open to full-time roles, remote engineering, climate-tech collaboration, and consulting.',
-  openGraph: {
-    locale: 'en_UG',
-    title: 'Contact Paul Ochieng | Full-Stack Software Engineer',
-    description: 'Full-stack software engineer open to opportunities and collaboration.',
-    url: '/contact',
-  },
-  alternates: {
-    canonical: '/contact',
-  },
-};
+    'Contact Paul Ochieng Levi in Kampala, Uganda about software engineering roles, consulting, remote work or collaboration on climate technology.',
+});
 
 export default function ContactPage() {
   return (

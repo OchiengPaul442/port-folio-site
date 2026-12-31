@@ -73,6 +73,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className="h-full antialiased overflow-x-hidden"
     >
+      <head>
+        <link rel="describedby" href="/llms.txt" />
+      </head>
       <body className="site-shell min-h-full flex flex-col overflow-x-hidden">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <SmoothScrollProvider>
@@ -81,7 +84,7 @@ export default function RootLayout({
             </a>
             <ClientProviders />
             <Navigation />
-            <main id="main-content" className="flex-1 pt-16">
+            <main id="main-content" tabIndex={-1} className="flex-1 pt-16">
               {children}
             </main>
             <Footer />

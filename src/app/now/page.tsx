@@ -2,23 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { nowBreadcrumbs } from '@/lib/seo';
+import { nowBreadcrumbs, pageMetadata } from '@/lib/seo';
 import { nowContent } from '@/lib/now';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/now',
   title: 'What Paul Ochieng Is Building Now',
   description:
-    'What Paul Ochieng Levi is currently building, learning, and exploring. Active projects, current focus areas, and open problems in software engineering.',
-  openGraph: {
-    locale: 'en_UG',
-    title: 'What Paul Ochieng Is Building Now',
-    description: 'What Paul Ochieng Levi is currently building, learning, and exploring.',
-    url: '/now',
-  },
-  alternates: {
-    canonical: '/now',
-  },
-};
+    `What Paul Ochieng Levi is working on in Kampala, Uganda. ${nowContent.homeNowLine}.`,
+});
 
 export default function NowPage() {
   return (

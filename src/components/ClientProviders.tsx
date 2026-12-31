@@ -17,16 +17,6 @@ const CustomCursor = dynamic(
   { ssr: false },
 );
 
-const ScrollProgress = dynamic(
-  () => import('@/components/ScrollProgress').then((m) => m.ScrollProgress),
-  { ssr: false },
-);
-
-const LanguageSelector = dynamic(
-  () => import('@/components/LanguageSelector').then((m) => m.LanguageSelector),
-  { ssr: false },
-);
-
 const ConsentBanner = dynamic(
   () => import('@/components/ConsentBanner').then((m) => m.ConsentBanner),
   { ssr: false },
@@ -36,10 +26,8 @@ export function ClientProviders() {
   return (
     <>
       <Analytics />
-      <ScrollProgress />
       <ClickFeedback />
       <CustomCursor />
-      <LanguageSelector />
       <ConsentBanner />
     </>
   );

@@ -1,17 +1,22 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { useState, useEffect, useRef } from 'react';
+import { useCallback, useState, useEffect, useRef } from 'react';
 import { BrandMark } from '@/components/BrandMark';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
+
+const LanguageSelector = dynamic(
+  () => import('@/components/LanguageSelector').then((module) => module.LanguageSelector),
+  { ssr: false, loading: () => <div className="h-9 w-9 lg:w-24" /> },
+);
 
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
-  // { href: '/engineering', label: 'Engineering' },
   { href: '/now', label: 'Now' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -30,12 +35,13 @@ export function Navigation() {
   const drawerPanelRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
+  const closeMenu = useCallback(() => setMobileOpen(false), []);
 
   useFocusTrap(mobileOpen, {
     containerRef: drawerPanelRef,
     initialFocusRef: firstMenuItemRef,
     returnFocusRef: triggerRef,
-    onEscape: () => setMobileOpen(false),
+    onEscape: closeMenu,
   });
 
   // Lock body scroll when drawer is open
@@ -78,21 +84,20 @@ export function Navigation() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-bg-primary)]/80 backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+        className={`fixed top-0 left-0 right-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-bg-primary)]/95 px-6 transition-transform duration-300 focus-within:translate-y-0 motion-reduce:transition-none ${
           isHidden ? '-translate-y-full' : 'translate-y-0'
         }`}
-        role="navigation"
         aria-label="Main navigation"
         data-notranslate="true"
       >
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between">
           <Link
             href="/"
             className="group inline-flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-            aria-label="Paul Ochieng Levi - Home"
           >
-            <BrandMark className="h-8 w-8 shrink-0 text-[var(--color-accent)] transition-transform duration-300 group-hover:rotate-[-7deg]" />
+            <BrandMark title="" className="h-8 w-8 shrink-0 text-[var(--color-accent)] transition-transform duration-300 group-hover:rotate-[-7deg]" />
             <span>ochiengpaul.com</span>
+            <span className="sr-only"> home</span>
           </Link>
 
           <ul className="hidden items-center gap-1 md:flex" role="list">
@@ -100,6 +105,7 @@ export function Navigation() {
               <li key={href}>
                 <Link
                   href={href}
+                  prefetch={href === '/contact' ? false : null}
                   className={`rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] ${
                     isActive(pathname, href)
                       ? 'bg-[var(--color-bg-tertiary)] text-[var(--color-text-primary)]'
@@ -113,7 +119,8 @@ export function Navigation() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center sm:gap-1">
+            <LanguageSelector />
             <ThemeToggle />
             <button
               ref={triggerRef}
@@ -147,7 +154,7 @@ export function Navigation() {
         className={`fixed inset-0 z-[95] md:hidden transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
           mobileOpen ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
-        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
       >
         {/* Backdrop */}
         <div
@@ -164,8 +171,8 @@ export function Navigation() {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
-          className={`absolute right-0 top-0 h-full w-72 bg-[var(--color-bg-primary)] border-l border-[var(--color-border)] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
-            mobileOpen ? 'translate-x-0' : 'translate-x-full'
+          className={`absolute right-0 top-0 flex h-full w-72 max-w-full flex-col overflow-y-auto bg-[var(--color-bg-primary)] border-l border-[var(--color-border)] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+            mobileOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'
           }`}
         >
           {/* Drawer header */}
@@ -175,8 +182,9 @@ export function Navigation() {
               className="group inline-flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-[var(--color-text-primary)]"
               onClick={() => setMobileOpen(false)}
             >
-              <BrandMark className="h-7 w-7 shrink-0 text-[var(--color-accent)]" />
+              <BrandMark title="" className="h-7 w-7 shrink-0 text-[var(--color-accent)]" />
               <span>ochiengpaul.com</span>
+              <span className="sr-only"> home</span>
             </Link>
             <button
               onClick={() => setMobileOpen(false)}
@@ -190,13 +198,14 @@ export function Navigation() {
           </div>
 
           {/* Nav links */}
-          <nav className="px-4 py-6">
+          <nav aria-label="Mobile navigation" className="px-4 py-6">
             <ul className="flex flex-col gap-1" role="list">
               {navLinks.map(({ href, label }, index) => (
                 <li key={href}>
                   <Link
                     ref={index === 0 ? firstMenuItemRef : undefined}
                     href={href}
+                    prefetch={href === '/contact' ? false : null}
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center rounded-lg px-4 py-3 text-sm font-medium transition-all duration-200 ${
                       isActive(pathname, href)
@@ -214,7 +223,7 @@ export function Navigation() {
           </nav>
 
           {/* Drawer footer */}
-          <div className="absolute bottom-0 left-0 right-0 border-t border-[var(--color-border)] px-6 py-4">
+          <div className="mt-auto border-t border-[var(--color-border)] px-6 py-4">
             <p className="font-mono text-xs text-[var(--color-text-tertiary)]">
               Kampala, Uganda
             </p>

@@ -286,7 +286,7 @@ export function ContactForm() {
 
         <div className="space-y-2">
           {turnstileSiteKey ? (
-            <div ref={turnstileContainerRef} aria-label="Security verification" />
+            <div ref={turnstileContainerRef} role="group" aria-label="Security verification" />
           ) : (
             <p className="text-xs text-[var(--color-error)]">
               Security verification is not configured. Please email me directly instead.

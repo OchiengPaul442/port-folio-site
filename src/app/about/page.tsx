@@ -2,22 +2,14 @@ import type { Metadata } from 'next';
 import { Timeline } from '@/components/Timeline';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { aboutBreadcrumbs } from '@/lib/seo';
+import { aboutBreadcrumbs, pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/about',
   title: 'About Paul Ochieng | Software Engineer in Uganda',
   description:
-    'About Paul Ochieng Levi, a full-stack software engineer in Kampala, Uganda building web products, APIs, developer tools, and data platforms. Experience building and maintaining AirQo Nexus and the AirQo website with React, Next.js, Python, and Django.',
-  openGraph: {
-    locale: 'en_UG',
-    title: 'About Paul Ochieng | Software Engineer in Uganda',
-    description: 'Full-stack software engineer in Kampala, Uganda building reliable web products and developer tools.',
-    url: '/about',
-  },
-  alternates: {
-    canonical: '/about',
-  },
-};
+    'Paul Ochieng Levi is a software engineer in Kampala, Uganda. Read about his work on AirQo Nexus, multilingual websites, APIs and developer tools.',
+});
 
 const experience = [
   {

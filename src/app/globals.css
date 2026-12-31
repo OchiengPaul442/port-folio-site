@@ -8,11 +8,11 @@
   --color-bg-tertiary: #e7e5e4;
   --color-text-primary: #1c1917;
   --color-text-secondary: #57534e;
-  --color-text-tertiary: #78716c;
-  --color-accent: #b45309;
+  --color-text-tertiary: #655e59;
+  --color-accent: #a34807;
   --color-accent-text: #ffffff;
   --color-border: #d6d3d1;
-  --color-error: #dc2626;
+  --color-error: #c62424;
   --color-success-bg: #dcfce7;
   --color-success-text: #166534;
   --color-warning-bg: #fef3c7;
@@ -26,7 +26,7 @@
   --color-bg-tertiary: #232220;
   --color-text-primary: #f5f5f4;
   --color-text-secondary: #a8a29e;
-  --color-text-tertiary: #6b6560;
+  --color-text-tertiary: #99918a;
   --color-accent: #f59e0b;
   --color-accent-text: #0c0a09;
   --color-border: #2a2926;
@@ -38,7 +38,7 @@
 }
 
 /* Native scrolling keeps route changes and browser translation stable. */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 html, body { min-height: 100%; overflow-x: hidden; }
 /* Custom scrollbar: matches theme accent color */
 * {
@@ -311,42 +311,27 @@ html {
   }
 }
 
-.hero-accent-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 0%, transparent));
+/* Keep the reading indicator off the JavaScript scroll path. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-shell::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 60;
+      height: 2px;
+      background: var(--color-accent);
+      pointer-events: none;
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
 }
 
-/* ============================================
-   SECTION DIVIDERS: Gradient fade lines
-   ============================================ */
-.section-divider {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--color-border) 20%,
-    var(--color-border) 80%,
-    transparent 100%
-  );
-  margin: 0 auto;
-  max-width: 48rem;
-}
-
-.section-divider--accent {
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--color-accent) 30%, transparent) 30%,
-    color-mix(in srgb, var(--color-accent) 50%, transparent) 50%,
-    color-mix(in srgb, var(--color-accent) 30%, transparent) 70%,
-    transparent 100%
-  );
-  max-width: 36rem;
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 /* ============================================
@@ -388,7 +373,8 @@ html {
 
 .github-calendar-weeks {
   display: flex;
-  min-width: 42rem;
+  justify-content: space-between;
+  min-width: max-content;
   gap: 0.25rem;
 }
 
@@ -404,7 +390,7 @@ html {
   height: 1rem;
   overflow: visible;
   white-space: nowrap;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   color: var(--color-text-tertiary);
 }
 
@@ -425,95 +411,18 @@ html {
 /* ============================================
    ANIMATIONS: Unified system
    ============================================ */
-.consent-panel {
-  animation: consent-panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.consent-panel-confirmed {
-  border-color: color-mix(in srgb, var(--color-accent) 60%, var(--color-border));
-  box-shadow: 0 20px 60px color-mix(in srgb, var(--color-accent) 12%, transparent);
-  animation: consent-confirmed 0.55s ease-out both;
-}
-
-.consent-confirmation {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  animation: consent-message-in 0.35s ease-out both;
-}
-
-.consent-confirmation-icon {
-  display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex: 0 0 2.25rem;
-  place-items: center;
-  border: 1px solid var(--color-accent);
-  border-radius: 999px;
-  color: var(--color-accent);
-  animation: consent-icon-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.consent-orb {
-  position: absolute;
-  top: -2.4rem;
-  left: 2rem;
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 999px;
-  background: var(--color-accent);
-  box-shadow: 0 0 0.8rem var(--color-accent), 0 0 2rem color-mix(in srgb, var(--color-accent) 45%, transparent);
-  animation: consent-orb-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes consent-panel-in {
-  from { opacity: 0; transform: translateY(1rem) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes consent-orb-pulse {
-  0%, 100% { transform: translateY(0) scale(1); opacity: 0.75; }
-  50% { transform: translateY(-0.35rem) scale(1.15); opacity: 1; }
-}
-
-@keyframes consent-confirmed {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.015); }
-  100% { transform: scale(1); }
-}
-
-@keyframes consent-message-in {
-  from { opacity: 0; transform: translateX(-0.5rem); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes consent-icon-pop {
-  from { opacity: 0; transform: scale(0.4) rotate(-18deg); }
-  to { opacity: 1; transform: scale(1) rotate(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   .consent-panel,
-  .consent-orb,
-  .consent-confirmation,
-  .consent-confirmation-icon,
-  .reveal-up,
-  .reveal-up-delay,
-  .reveal-up-delay-2,
-  .float-soft { animation: none; }
+  .reveal-up {
+    animation: reveal-up 0.32s ease-out;
+  }
 }
 
 @keyframes reveal-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
 }
 
-.reveal-up { animation: reveal-up 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
-.reveal-up-delay { animation: reveal-up 0.5s 0.1s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
-.reveal-up-delay-2 { animation: reveal-up 0.5s 0.2s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
-.float-soft { animation: float-soft 7s ease-in-out infinite; }
-
-@keyframes float-soft { 50% { transform: translateY(-9px); } }
 @keyframes click-spark { from { opacity: 0.8; transform: scale(0.25); } to { opacity: 0; transform: scale(5); } }
 
 /* ============================================
@@ -531,7 +440,7 @@ html {
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   top: -40px;
   left: 0;
   background: var(--color-accent);
